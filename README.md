@@ -31,6 +31,10 @@ Requirements: **Windows** and **Cinema 4D 2027**. WAV audio works out of the box
 
 UI language defaults to **Auto** (matches your Cinema 4D language) and can be switched live anytime under **Preferences (Gear) → General → Language** (`Auto` / `English` / `日本語`).
 
+### Demo scene (optional)
+
+Download **`LayerTimeline-Demo-Scene.zip`** from [Releases](https://github.com/Photon-S88/LayerTimeline-Release/releases/latest) (`LayerTimeline_Demo_RS.c4d` + `demo_beat_120bpm.wav`) to try layer spans, nested Tag/Material/Field tracks, Camera Stage cuts, audio BPM sync, and Cadence right away in Cinema 4D 2027 (Redshift).
+
 ### Optional signature verification (PowerShell)
 
 Download the matching `.sig` file and `Verify.ps1` into the same folder as the ZIP and run:
