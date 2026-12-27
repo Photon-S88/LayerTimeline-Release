@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer Timeline for Cinema 4D, the trailer</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    background: #0f1016;
+    color: #f2f2f6;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  video {
+    width: min(100%, 1280px, calc((100vh - 130px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    background: #000;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    font-size: 15px;
+  }
+  a { color: #8fb8ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button {font:inherit;color:#c7d7f4;background:#1c2231;border:1px solid #343e52;border-radius:8px;padding:7px 14px;cursor:pointer}
+  button:hover,button[aria-current=true] {color:#83e8c6;border-color:currentColor}
+  body {overflow:auto}
+</style>
+</head>
+<body>
+  <video src="media/trailer.mp4" poster="media/trailer.jpg" controls playsinline preload="metadata"></video>
+  <nav aria-label="Chapters">
+    <button data-start="4">04s · Layers</button>
+    <button data-start="10">10s · F-Curve</button>
+    <button data-start="18">18s · C4D playback</button>
+    <button data-start="22">22s · Cadence</button>
+    <button data-start="28">28s · Stagger preview</button>
+  </nav>
+  <script>
+    const movie = document.querySelector('video');
+    const chapters = document.querySelectorAll('[data-start]');
+    chapters.forEach(button => button.onclick = () => {
+      movie.currentTime = Number(button.dataset.start);
+      movie.play().catch(() => {});
+    });
+    movie.addEventListener('timeupdate', () => chapters.forEach((button,i) => {
+      const end = i === chapters.length - 1 ? 31 : Number(chapters[i+1].dataset.start);
+      button.setAttribute('aria-current', String(movie.currentTime >= Number(button.dataset.start) && movie.currentTime < end));
+    }));
+  </script>
+  <nav>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">Download Layer Timeline</a>
+    <a href="index.html">Help (English)</a>
+    <a href="ja/index.html">ヘルプ (日本語)</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</body>
+</html>

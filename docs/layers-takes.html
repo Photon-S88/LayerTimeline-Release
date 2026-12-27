@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search, Layers and Takes · Layer Timeline Help</title>
+<meta name="description" content="Fast flat search and type filters, bidirectional Cinema 4D Layers, two-way Take sync, and multi-window support.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">Contents</button>
+  <a class="brand" href="index.html">
+    <img src="img/icon.png" alt="">
+    <span>Layer Timeline Help</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="Search the help ( / )" aria-label="Search the help ( / )" data-base="" data-empty="No matching topics." autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="film.html">Trailer</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">Download</a>
+    <a class="lang-link" href="ja/layers-takes.html">日本語</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">Start</div><ul class="nav-list"><li><a href="index.html">Home</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="interface.html">Interface and toolbar</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Animate</div><ul class="nav-list"><li><a href="fcurve.html">Keyframes and F-Curve</a></li><li><a href="cadence.html">Nested tracks and Cadence</a></li><li><a href="camera-stage.html">Camera Stage</a></li><li><a href="audio.html">Audio, BPM and snap</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Organize</div><ul class="nav-list"><li><a href="layers-takes.html" class="active">Search, Layers and Takes</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Reference</div><ul class="nav-list"><li><a href="reference.html">Preferences and shortcuts</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>Search, Layers and Takes</h1>
+
+<h2 id="search" class="first">Search bar and type filters</h2>
+<p>Press <kbd>Ctrl</kbd> + <kbd>F</kbd> or click the magnifying glass icon to toggle the compact search bar. Right-click the search icon (or click the funnel icon in the <code>OBJECT</code> header) to filter by type:</p>
+<ul>
+  <li><strong>Hide Nulls</strong>, <strong>Cameras Only</strong>, <strong>Lights Only</strong>, <strong>Keyed Layers Only</strong>, or individual object categories.</li>
+  <li>Active search and type filters display results in a clean <strong>flat list</strong> so matching children inside collapsed hierarchies are found immediately.</li>
+</ul>
+
+<h2 id="layers">Bidirectional Cinema 4D Layers</h2>
+<ul>
+  <li>Click any row's color chip to assign a Cinema 4D Layer or open the built-in <strong>Layer Manager</strong> to create, rename, or recolor layers.</li>
+  <li><strong>Batch drag-paint:</strong> Drag vertically across color chips to assign multiple rows to the same layer in one sweep, just like Cinema 4D's Object Manager.</li>
+  <li>Layer color, Lock, and Solo states stay synced in both directions with Cinema 4D.</li>
+</ul>
+
+<h2 id="takes">Two-way Take sync (User Mode)</h2>
+<p>Take integration is exclusive to <strong>User Mode</strong> so you never mix up automatic scene hierarchy with shot visibility overrides. The <strong>Main</strong> Take is always protected from accidental overrides.</p>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>+ Take</strong></td><td>Creates a new Cinema 4D Take matching the current User Mode visibility state.</td></tr>
+      <tr><td><strong>User → Take</strong></td><td>Syncs User Mode objects into the active Take's <code>On</code> group and hides all other objects in <code>Off</code>. Automatically protects Cameras, Lights (unless you explicitly put lights in User Mode for per-Take lighting), parent Nulls, and child hierarchies.</td></tr>
+      <tr><td><strong>Take → User</strong></td><td>Pulls Visible / <code>On</code> objects and visibility overrides from an existing C4D Take into User Mode. Non-destructive to the Take and supports single-step <kbd>Ctrl</kbd> + <kbd>Z</kbd> Undo.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="multiwin">Multi-window sync</h2>
+<p>Open additional panels via <strong>Window → New Layer Timeline Window</strong> (for example, keep one window in Automatic Mode for scene overview and another in User Mode for Take management). Any change in <strong>Preferences</strong> updates every open window immediately.</p>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="audio.html">← Audio, BPM and snap</a></span>
+      <span><a href="reference.html">Preferences and shortcuts →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D is a trademark of Maxon Computer GmbH.</footer>
+  </main>
+
+  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#search">Search bar and type filters</a></li><li><a href="#layers">Bidirectional Cinema 4D Layers</a></li><li><a href="#takes">Two-way Take sync (User Mode)</a></li><li><a href="#multiwin">Multi-window sync</a></li></ul></aside>
+</div>
+
+<script src="assets/search-en.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

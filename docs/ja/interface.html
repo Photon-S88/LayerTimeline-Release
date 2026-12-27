@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画面とツールバー · Layer Timeline ヘルプ</title>
+<meta name="description" content="全 14 ツールバーアイコンの機能一覧、Automatic / User Mode の違い、行コントロールと表示区間ロック。">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">目次</button>
+  <a class="brand" href="index.html">
+    <img src="../img/icon.png" alt="">
+    <span>Layer Timeline ヘルプ</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="ヘルプを検索 ( / )" aria-label="ヘルプを検索 ( / )" data-base="" data-empty="該当する項目がありません" autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="../film.html">PV</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">ダウンロード</a>
+    <a class="lang-link" href="../interface.html">English</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">はじめに</div><ul class="nav-list"><li><a href="index.html">ホーム</a></li><li><a href="getting-started.html">インストールと初期設定</a></li><li><a href="interface.html" class="active">画面とツールバー</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">アニメーション</div><ul class="nav-list"><li><a href="fcurve.html">キーフレームと F-Curve</a></li><li><a href="cadence.html">入れ子トラックと Cadence</a></li><li><a href="camera-stage.html">Camera Stage (カメラ自動切替)</a></li><li><a href="audio.html">音声・BPM・ビートスナップ</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">整理と連携</div><ul class="nav-list"><li><a href="layers-takes.html">検索・レイヤー・Take 連携</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">リファレンス</div><ul class="nav-list"><li><a href="reference.html">設定・ショートカット・履歴</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>画面とツールバー</h1>
+<p>ツールバーの各アイコンは <strong>Preferences → Toolbar</strong> から表示 ON/OFF と並び順を自由にカスタマイズできます。使用頻度の低い操作は親アイコンの右クリックメニューへ整理しています。</p>
+
+<h2 id="toolbar" class="first">ツールバー全アイコン一覧</h2>
+<figure>
+  <img src="../img/02_toolbar_guide_ja.png" alt="Layer Timeline ツールバー全アイコン一覧">
+  <figcaption>左から順の全 14 アイコン・ボタン一覧。Take 連携ボタン（11〜13）は User Mode 専用です。</figcaption>
+</figure>
+
+<p><strong>標準タイムラインを再表示するには</strong>　上部の ◇ を右クリックし、標準タイムラインを前面に表示する項目を選びます。もう一度 ◇ をクリックすると再びバックグラウンドで同期します。</p>
+<h2 id="modes">Automatic Mode と User Mode</h2>
+<ul>
+  <li><strong>Automatic Mode（既定）：</strong> Object Manager の順序と階層をそのまま自動同期します。<kbd>Delete</kbd> でシーンからオブジェクト本体を削除します。</li>
+  <li><strong>User Mode：</strong> Object Manager から必要なオブジェクトだけをドラッグ登録し、階層に縛られず自由に並び替えできます。<strong>+ Take</strong> / <strong>User → Take</strong> / <strong>Take → User</strong> の連携ボタンが使えます。</li>
+</ul>
+
+<div class="note warn">
+  <p><strong>レイヤー選択時の Delete：</strong> Automatic Mode では <kbd>Delete</kbd> でオブジェクト本体が消えます。User Mode の初期設定では <kbd>Delete</kbd> ＝ リストから登録解除、<kbd>Shift</kbd> + <kbd>Delete</kbd> ＝ オブジェクト本体削除です（<strong>Preferences → 一般設定</strong> で変更可能）。</p>
+</div>
+
+<h2 id="rows">各行のコントロールと数値編集</h2>
+<p>各行の左から <strong>目</strong>（表示）、<strong>丸</strong>（ソロ）、<strong>鍵</strong>（ロック・配下の入れ子トラックへ継承）、<strong>色チップ</strong>（C4D レイヤー）、<strong>三角</strong>（パラメータ開閉）が並びます。</p>
+<p>数値欄は属性マネージャと同じ単位（<code>%</code>・<code>°</code>・整数）で表示され、クリック入力や左右ドラッグで編集できます（<kbd>Shift</kbd> + ドラッグで微調整）。数値欄の左の ◇ でキーを追加・削除します。</p>
+
+<h2 id="spans">IN / OUT 表示区間の調整とロック</h2>
+<ul>
+  <li><strong>開始・終了の調整：</strong> レイヤーバーの端をドラッグ、または再生ヘッド位置で <kbd>Alt</kbd> + <kbd>[</kbd>（開始）/ <kbd>Alt</kbd> + <kbd>]</kbd>（終了）。</li>
+  <li><strong>キーごと移動：</strong> バー中央をドラッグすると表示区間と全キーをまとめて移動します。</li>
+  <li><strong>IN/OUT 編集ロック：</strong> 表示区間を触らない制作では <strong>Layer → IN/OUT の編集をロック</strong>（既定 OFF）を ON にすると全レイヤーの端ドラッグを防げます。</li>
+  <li><strong>表示区間リセット：</strong> 行右クリックまたは <strong>Layer → 表示区間をリセット</strong> で表示トラックを元に戻せます。</li>
+</ul>
+
+<h2 id="navigation">AE 基準のタイムライン操作</h2>
+<ul>
+  <li><kbd>中ドラッグ</kbd>：時間軸を横方向のみ移動。</li>
+  <li><kbd>マウスホイール</kbd>：レイヤー階層を上下スクロール。</li>
+  <li><kbd>Alt</kbd> + <kbd>マウスホイール</kbd>：カーソル位置を中心に時間軸を拡大・縮小。</li>
+  <li><kbd>Shift</kbd> + <kbd>マウスホイール</kbd>：時間軸を横移動。</li>
+</ul>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="getting-started.html">← インストールと初期設定</a></span>
+      <span><a href="fcurve.html">キーフレームと F-Curve →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D は Maxon Computer GmbH の登録商標です。</footer>
+  </main>
+
+  <aside class="toc" aria-label="このページの内容"><div class="toc-title">このページの内容</div><ul><li><a href="#toolbar">ツールバー全アイコン一覧</a></li><li><a href="#modes">Automatic Mode と User Mode</a></li><li><a href="#rows">各行のコントロールと数値編集</a></li><li><a href="#spans">IN / OUT 表示区間の調整とロック</a></li><li><a href="#navigation">AE 基準のタイムライン操作</a></li></ul></aside>
+</div>
+
+<script src="../assets/search-ja.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

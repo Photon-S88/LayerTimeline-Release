@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer Timeline Help</title>
+<meta name="description" content="After Effects style layer timeline, F-Curve editor, Cadence timing, Camera Stage, audio BPM sync, and Take integration for Cinema 4D 2027.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">Contents</button>
+  <a class="brand" href="index.html">
+    <img src="img/icon.png" alt="">
+    <span>Layer Timeline Help</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="Search the help ( / )" aria-label="Search the help ( / )" data-base="" data-empty="No matching topics." autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="film.html">Trailer</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">Download</a>
+    <a class="lang-link" href="ja/index.html">日本語</a>
+  </nav>
+</header>
+
+<div class="wrap is-home">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">Start</div><ul class="nav-list"><li><a href="index.html" class="active">Home</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="interface.html">Interface and toolbar</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Animate</div><ul class="nav-list"><li><a href="fcurve.html">Keyframes and F-Curve</a></li><li><a href="cadence.html">Nested tracks and Cadence</a></li><li><a href="camera-stage.html">Camera Stage</a></li><li><a href="audio.html">Audio, BPM and snap</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Organize</div><ul class="nav-list"><li><a href="layers-takes.html">Search, Layers and Takes</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Reference</div><ul class="nav-list"><li><a href="reference.html">Preferences and shortcuts</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>Layer Timeline help</h1>
+<p class="sub-meta">Cinema 4D 2027 plugin (Windows) · Version 1.4.0 (Standard) · Bilingual UI (English / Japanese) · by Photon-S</p>
+<p>Layer Timeline brings an After Effects style layer bar workflow directly into Cinema 4D. Trim object visibility spans, reveal keyed parameters with <kbd>U</kbd> and <kbd>UU</kbd>, shape F-Curves with handle influence readouts, stagger timing with Cadence, auto-switch cameras from layer spans, and sync motion to WAV or MP3 beats without leaving one dockable panel.</p>
+
+<div class="action-row">
+  <a class="btn-primary" href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">Download latest release</a>
+  <a href="film.html">Watch trailer (34 s, silent)</a>
+  <a href="https://github.com/Photon-S88/LayerTimeline-Release" target="_blank" rel="noopener">GitHub repository</a>
+</div>
+
+<h2 id="tasks" class="first">I want to...</h2>
+<ul class="tasks">
+  <li><a href="getting-started.html#install"><span>Install Layer Timeline in Cinema 4D</span><span class="go">Setup</span></a></li>
+  <li><a href="getting-started.html#undock"><span>Hide the native Timeline behind the scenes</span><span class="go">Undock</span></a></li>
+  <li><a href="interface.html#modes"><span>Switch between Automatic and User Mode</span><span class="go">Modes</span></a></li>
+  <li><a href="interface.html#spans"><span>Trim IN / OUT spans or lock bar edges</span><span class="go">Spans</span></a></li>
+  <li><a href="fcurve.html#keys"><span>Reveal only keyed tracks with U / UU</span><span class="go">Keyframes</span></a></li>
+  <li><a href="fcurve.html#editor"><span>Open F-Curve with Alt + Click and edit handles</span><span class="go">F-Curve</span></a></li>
+  <li><a href="fcurve.html#workarea"><span>Set an AE-style Work Area with B / N</span><span class="go">Work Area</span></a></li>
+  <li><a href="cadence.html#nested"><span>Edit keyed Tags, Materials and Field Layers</span><span class="go">Nested</span></a></li>
+  <li><a href="cadence.html#cadence"><span>Stagger, chain, stretch or randomize timing</span><span class="go">Cadence</span></a></li>
+  <li><a href="camera-stage.html"><span>Auto-switch cameras by layer spans</span><span class="go">Camera Stage</span></a></li>
+  <li><a href="audio.html#load"><span>Load WAV / MP3 audio and detect BPM</span><span class="go">Audio</span></a></li>
+  <li><a href="audio.html#scrub"><span>Control Scrub vs normal playback audio</span><span class="go">Scrub</span></a></li>
+  <li><a href="layers-takes.html#search"><span>Search layers or hide Nulls quickly</span><span class="go">Filter</span></a></li>
+  <li><a href="layers-takes.html#takes"><span>Sync User Mode and C4D Takes both ways</span><span class="go">Takes</span></a></li>
+  <li><a href="reference.html#prefs"><span>Switch UI language (Auto / English / Japanese)</span><span class="go">Preferences</span></a></li>
+  <li><a href="reference.html#shortcuts"><span>Look up all keyboard shortcuts</span><span class="go">Shortcuts</span></a></li>
+</ul>
+
+<h2 id="glance">The screen at a glance</h2>
+<figure>
+  <img src="img/01_hero_overview_en.png" alt="Layer Timeline workspace overview in Cinema 4D 2027">
+  <figcaption>Cinema 4D 2027 showcase scene with User Mode layer bars, Camera Cuts, audio waveform, and Take sync controls.</figcaption>
+</figure>
+
+<h2 id="whats-new">New in 1.4.0</h2>
+<ul>
+  <li><strong>Full bilingual UI in one plugin (1.4.0):</strong> Automatically follows Cinema 4D's UI language (<code>Auto</code>) or switches live between English and Japanese in <code>Preferences → General → Language</code> without restarting.</li>
+  <li><strong>F-Curve Split / Replace timeline layout:</strong> Choose between the default split view or full-height F-Curve replacement mode in <code>Preferences → F-Curve → Layout</code>, with a one-click <code>‹ Timeline</code> return button.</li>
+  <li><strong>GitHub Pages Help &amp; chaptered trailer:</strong> Fast static documentation (English &amp; Japanese) with instant search and a 60fps chaptered trailer.</li>
+  <li><strong>Two-way Take sync (1.3.5):</strong> Pull Visible/On objects from any existing C4D Take into User Mode with <code>Take → User</code> (single-step Undo), alongside <code>User → Take</code> and <code>+ Take</code>.</li>
+  <li><strong>Camera Stage auto-switching (1.3.3):</strong> Top-most active camera layer wins (After Effects rule), holds the previous camera across gaps, and shows all cuts on the bottom Camera Cuts bar.</li>
+</ul>
+    <nav class="pager" aria-label="Pagination">
+      <span></span>
+      <span><a href="getting-started.html">Getting started →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D is a trademark of Maxon Computer GmbH.</footer>
+  </main>
+
+  
+</div>
+
+<script src="assets/search-en.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

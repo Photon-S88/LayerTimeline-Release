@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>検索・レイヤー・Take 連携 · Layer Timeline ヘルプ</title>
+<meta name="description" content="フラット検索と種別フィルタ、C4D レイヤー色チップ一括塗りつぶし、双方向 Take 連携、マルチウィンドウ。">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">目次</button>
+  <a class="brand" href="index.html">
+    <img src="../img/icon.png" alt="">
+    <span>Layer Timeline ヘルプ</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="ヘルプを検索 ( / )" aria-label="ヘルプを検索 ( / )" data-base="" data-empty="該当する項目がありません" autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="../film.html">PV</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">ダウンロード</a>
+    <a class="lang-link" href="../layers-takes.html">English</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">はじめに</div><ul class="nav-list"><li><a href="index.html">ホーム</a></li><li><a href="getting-started.html">インストールと初期設定</a></li><li><a href="interface.html">画面とツールバー</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">アニメーション</div><ul class="nav-list"><li><a href="fcurve.html">キーフレームと F-Curve</a></li><li><a href="cadence.html">入れ子トラックと Cadence</a></li><li><a href="camera-stage.html">Camera Stage (カメラ自動切替)</a></li><li><a href="audio.html">音声・BPM・ビートスナップ</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">整理と連携</div><ul class="nav-list"><li><a href="layers-takes.html" class="active">検索・レイヤー・Take 連携</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">リファレンス</div><ul class="nav-list"><li><a href="reference.html">設定・ショートカット・履歴</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>検索・レイヤー・Take 連携</h1>
+
+<h2 id="search" class="first">検索バーと種別フィルタ</h2>
+<p><kbd>Ctrl</kbd> + <kbd>F</kbd> または虫眼鏡アイコンでコンパクトな検索バーを開閉できます。虫眼鏡の右クリック（または <code>OBJECT</code> ヘッダーの漏斗）から種別フィルタを切り替えられます：</p>
+<ul>
+  <li><strong>Null を非表示</strong>・<strong>カメラのみ</strong>・<strong>ライトのみ</strong>・<strong>キーがあるレイヤーのみ</strong>・各種別フィルタに対応。</li>
+  <li>検索・フィルタ中は <strong>フラット表示</strong> になるため、折りたたまれた親階層の中にある子オブジェクトも見逃さず一覧できます。</li>
+</ul>
+
+<h2 id="layers">C4D レイヤー双方向同期</h2>
+<ul>
+  <li>各行の □ 色チップをクリックすると、レイヤーの割り当てや <strong>Layer Manager</strong> での新規作成・リネーム・色変更ができます。</li>
+  <li><strong>上下ドラッグで一括塗りつぶし：</strong> Object Manager と同じく、色チップを上下へドラッグして複数行へ一気にレイヤーを割り当てられます。</li>
+  <li>バーの色・ロック・Solo 状態は Cinema 4D と双方向同期します。</li>
+</ul>
+
+<h2 id="takes">双方向 Take 連携（User Mode 専用）</h2>
+<p>誤操作を防ぐため、Take 連携 UI は <strong>User Mode</strong> のみで表示されます。<strong>Main</strong> テイクは常に保護されます。</p>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th>ボタン</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td><strong>+ Take</strong></td><td>現在の User Mode の表示状態で新しい C4D Take を作成します。</td></tr>
+      <tr><td><strong>User → Take</strong></td><td>User Mode にある要素を現在の Take の <code>On</code> グループ、それ以外を <code>Off</code> へ同期します。カメラ・ライト（User Mode にライトを入れて Take 切替する場合を除く）・親 Null・子階層は自動保護されます。</td></tr>
+      <tr><td><strong>Take → User</strong></td><td>既存の C4D Take から Visible / <code>On</code> グループや表示オーバーライドの要素をくみ取って User Mode へ反映します。元の Take は壊さず、1 回の <kbd>Ctrl</kbd> + <kbd>Z</kbd> で元に戻せます。</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="multiwin">マルチウィンドウと設定共通化</h2>
+<p><strong>Window → 新しい Layer Timeline ウィンドウを開く</strong> から複数パネルを同時に開けます（例：Automatic 全体用＋User Mode テイク用）。Preferences の変更は開いている全ウィンドウへ即座に共通反映されます。</p>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="audio.html">← 音声・BPM・ビートスナップ</a></span>
+      <span><a href="reference.html">設定・ショートカット・履歴 →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D は Maxon Computer GmbH の登録商標です。</footer>
+  </main>
+
+  <aside class="toc" aria-label="このページの内容"><div class="toc-title">このページの内容</div><ul><li><a href="#search">検索バーと種別フィルタ</a></li><li><a href="#layers">C4D レイヤー双方向同期</a></li><li><a href="#takes">双方向 Take 連携（User Mode 専用）</a></li><li><a href="#multiwin">マルチウィンドウと設定共通化</a></li></ul></aside>
+</div>
+
+<script src="../assets/search-ja.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

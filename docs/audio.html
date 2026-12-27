@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio, BPM and snap · Layer Timeline Help</title>
+<meta name="description" content="Native WAV/MP3 waveform lane, automatic BPM detection, metronome, beat snapping, and separate scrub and playback controls.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">Contents</button>
+  <a class="brand" href="index.html">
+    <img src="img/icon.png" alt="">
+    <span>Layer Timeline Help</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="Search the help ( / )" aria-label="Search the help ( / )" data-base="" data-empty="No matching topics." autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="film.html">Trailer</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">Download</a>
+    <a class="lang-link" href="ja/audio.html">日本語</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">Start</div><ul class="nav-list"><li><a href="index.html">Home</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="interface.html">Interface and toolbar</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Animate</div><ul class="nav-list"><li><a href="fcurve.html">Keyframes and F-Curve</a></li><li><a href="cadence.html">Nested tracks and Cadence</a></li><li><a href="camera-stage.html">Camera Stage</a></li><li><a href="audio.html" class="active">Audio, BPM and snap</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Organize</div><ul class="nav-list"><li><a href="layers-takes.html">Search, Layers and Takes</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Reference</div><ul class="nav-list"><li><a href="reference.html">Preferences and shortcuts</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>Audio, BPM and snap</h1>
+<p>Layer Timeline provides a dedicated audio waveform lane right above the F-Curve area without adding clutter to your Object Manager, while remaining compatible with Cinema 4D's Render Settings <strong>Include Sound</strong>.</p>
+
+<h2 id="load" class="first">Loading and replacing audio</h2>
+<ul>
+  <li>Click the <strong>♪</strong> icon on the toolbar to show or hide the waveform lane (audio playback and beat grids continue working even when the lane is hidden).</li>
+  <li>Click the empty song area to load a <strong>WAV</strong> or <strong>MP3</strong> file (WAV loads natively; MP3 requires <code>ffmpeg</code>).</li>
+  <li>Once loaded, clicking the title area will not accidentally reopen the file picker. <strong>Right-click the audio lane</strong> to replace the track, enter an exact BPM or frame offset, change the time signature, or toggle beat grid lines.</li>
+  <li><strong>Position lock:</strong> Audio loads at 0F with position lock ON to prevent accidental shifts. Click the lock icon to unlock and drag the waveform horizontally.</li>
+  <li><strong>Volume and height:</strong> Drag <strong>Vol</strong> to adjust playback volume (waveform amplitude updates live; 0% flattens to a single line). Drag the top edge of the lane to resize its height.</li>
+</ul>
+
+<h2 id="bpm">Auto BPM detection, Beat 1 and Metronome</h2>
+<ul>
+  <li><strong>Detect BPM:</strong> Analyzes onset energy automatically and sets the metronome tempo.</li>
+  <li><strong>Set Beat 1:</strong> Aligns Beat 1 of the metronome grid directly to the current playhead frame.</li>
+  <li><strong>Metro &amp; V %:</strong> Toggles the audible click track and adjusts metronome volume. You can also turn off visual beat grid lines via right-click while keeping clicks active.</li>
+</ul>
+
+<h2 id="snap">Beat and marker snapping</h2>
+<p>Enable <strong>Snap</strong> on the audio lane (or from the <strong>Audio</strong> menu) to snap dragged keyframes, layer bar ends, audio start positions, and Work Area handles directly to metronome beats and timeline markers with a gold alignment guide.</p>
+
+<h2 id="scrub">Audio Scrub and playback</h2>
+<ul>
+  <li><strong>Scrub (off by default).</strong> Turn it on to hear short previews as you drag the ruler or step with <kbd>F</kbd> / <kbd>G</kbd>.</li>
+  <li><strong>Still hearing audio?</strong> Scrub controls Layer Timeline previews. Check Cinema 4D’s Play Sound setting and the metronome (Metro) separately. To silence the track during playback too, click its speaker icon.</li>
+  <li><strong>Export.</strong> Audio uses native Cinema 4D sound tracks. For supported formats, check <strong>Include Sound</strong> in Render Settings.</li>
+</ul>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="camera-stage.html">← Camera Stage</a></span>
+      <span><a href="layers-takes.html">Search, Layers and Takes →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D is a trademark of Maxon Computer GmbH.</footer>
+  </main>
+
+  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#load">Loading and replacing audio</a></li><li><a href="#bpm">Auto BPM detection, Beat 1 and Metronome</a></li><li><a href="#snap">Beat and marker snapping</a></li><li><a href="#scrub">Audio Scrub and playback</a></li></ul></aside>
+</div>
+
+<script src="assets/search-en.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

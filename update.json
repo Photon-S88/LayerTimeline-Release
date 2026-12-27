@@ -1,0 +1,5 @@
+{
+  "version": "1.4.0",
+  "url": "https://github.com/Photon-S88/LayerTimeline-Release/releases/latest",
+  "notes": "・日英バイリンガル完全対応（1本で英語/日本語に対応・AutoでC4D言語に自動追従・Preferencesからライブ切替可）\n・F-Curve の「上下分割 / タイムラインと切り替え」表示切替、音声スクラブ省メモリ化＆Win11最小化安定化を実装\n・GitHub Pages 公式ヘルプ（英語・日本語・全文検索）および 60fps チャプター付き紹介動画（PV）を新設\n\n- Full English & Japanese bilingual UI in a single plugin (Auto-detects C4D language + live switcher in Preferences → General)\n- Added F-Curve Split / Replace timeline layout switch, windowed 2s scrub PCM optimization & flicker-free Win11 minimize shielding\n- Added GitHub Pages Help site (English / Japanese with search) and 60fps chaptered trailer"
+}

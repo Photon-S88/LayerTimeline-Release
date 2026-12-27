@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Layer Timeline Help</title>
+<meta name="description" content="Install Layer Timeline in Cinema 4D 2027, complete the one-time Undock setup, and understand how files stay native.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">Contents</button>
+  <a class="brand" href="index.html">
+    <img src="img/icon.png" alt="">
+    <span>Layer Timeline Help</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="Search the help ( / )" aria-label="Search the help ( / )" data-base="" data-empty="No matching topics." autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="film.html">Trailer</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">Download</a>
+    <a class="lang-link" href="ja/getting-started.html">日本語</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">Start</div><ul class="nav-list"><li><a href="index.html">Home</a></li><li><a href="getting-started.html" class="active">Getting started</a></li><li><a href="interface.html">Interface and toolbar</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Animate</div><ul class="nav-list"><li><a href="fcurve.html">Keyframes and F-Curve</a></li><li><a href="cadence.html">Nested tracks and Cadence</a></li><li><a href="camera-stage.html">Camera Stage</a></li><li><a href="audio.html">Audio, BPM and snap</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Organize</div><ul class="nav-list"><li><a href="layers-takes.html">Search, Layers and Takes</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Reference</div><ul class="nav-list"><li><a href="reference.html">Preferences and shortcuts</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>Getting started</h1>
+<p>Layer Timeline runs inside Cinema 4D 2027 on Windows and writes only standard Cinema 4D tracks and scene data.</p>
+
+<h2 id="install" class="first">Install</h2>
+<ol>
+  <li>Download <code>LayerTimeline-PhotonS-2027-01-Standard.zip</code> from <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> and unzip it.</li>
+  <li>In Cinema 4D, open <strong>Edit → Preferences → Open Preferences Folder...</strong>, then close Cinema 4D.</li>
+  <li>Move any older <code>LayerTimeline</code> folder outside <code>plugins</code>, then copy the new <code>LayerTimeline</code> folder into <code>plugins</code>.</li>
+  <li>Restart Cinema 4D, press <kbd>Shift</kbd> + <kbd>C</kbd>, and search for <strong>Layer Timeline</strong>.</li>
+</ol>
+
+<div class="note">
+  <p><strong>Optional signature check (PowerShell):</strong> Place the matching <code>.sig</code> file and <code>Verify.ps1</code> next to the ZIP and run <code>.\Verify.ps1 .\LayerTimeline-PhotonS-2027-01-Standard.zip</code> to verify the release signature.</p>
+</div>
+
+<h2 id="undock">First-time setup: Undock native Timeline</h2>
+<p>Layer Timeline syncs keyframe selection with Cinema 4D's native Timeline so standard commands and external easing plugins continue to work together.</p>
+<p>On Cinema 4D's default layout, the first time you click the top-left <strong>Timeline Sync (diamond)</strong> button, the native Timeline opens docked at the bottom. Click the <strong>≡</strong> menu on the top-left corner of the native Timeline and choose <strong>Undock</strong>. Once undocked, Layer Timeline automatically minimizes it and keeps syncing in the background.</p>
+<p>To keep both timelines open side by side or enable automatic sync on startup, right-click the top-left diamond button or open <strong>Preferences → General</strong>.</p>
+
+<h2 id="docking">Docking like the native Timeline</h2>
+<p>If you dock Layer Timeline along the bottom edge of your Cinema 4D layout and save your startup layout, clicking the Layer Timeline command icon collapses and expands it cleanly from the bottom edge just like Cinema 4D's built-in Timeline. While collapsed, polling pauses so it costs virtually zero CPU.</p>
+
+<h2 id="native">Playback without Layer Timeline</h2>
+<p>These features use native Cinema 4D data. Before sending a scene to another workstation or render farm, include linked assets such as converted WAV files and check file paths and other required plugins.</p>
+<ul>
+  <li><strong>Layer IN / OUT spans:</strong> Standard Editor and Render Visibility tracks with Step keyframes.</li>
+  <li><strong>Camera Stage:</strong> One standard Cinema 4D Stage Object driving camera cuts.</li>
+  <li><strong>Audio and Metronome:</strong> Standard <code>CTsound</code> tracks compatible with Render Settings <strong>Include Sound</strong>.</li>
+  <li><strong>Colors and Takes:</strong> Standard C4D Layers and standard C4D Takes.</li>
+</ul>
+<div class="note warn">
+  <p><strong>First test tip:</strong> Layer spans write keyframes to each object's visibility tracks. Back up or try a copy of an important scene the first time you test it. You can clear managed visibility keys anytime via <strong>Layer → Reset Layer Spans</strong>.</p>
+</div>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="index.html">← Home</a></span>
+      <span><a href="interface.html">Interface and toolbar →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D is a trademark of Maxon Computer GmbH.</footer>
+  </main>
+
+  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install">Install</a></li><li><a href="#undock">First-time setup: Undock native Timeline</a></li><li><a href="#docking">Docking like the native Timeline</a></li><li><a href="#native">Without Layer Timeline (non-destructive design)</a></li></ul></aside>
+</div>
+
+<script src="assets/search-en.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

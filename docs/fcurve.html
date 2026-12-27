@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyframes and F-Curve · Layer Timeline Help</title>
+<meta name="description" content="Reveal keyed properties with U/UU, shape curves in the F-Curve editor with live Handle Influence %, and use the AE-style Work Area.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">Contents</button>
+  <a class="brand" href="index.html">
+    <img src="img/icon.png" alt="">
+    <span>Layer Timeline Help</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="Search the help ( / )" aria-label="Search the help ( / )" data-base="" data-empty="No matching topics." autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="film.html">Trailer</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">Download</a>
+    <a class="lang-link" href="ja/fcurve.html">日本語</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">Start</div><ul class="nav-list"><li><a href="index.html">Home</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="interface.html">Interface and toolbar</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Animate</div><ul class="nav-list"><li><a href="fcurve.html" class="active">Keyframes and F-Curve</a></li><li><a href="cadence.html">Nested tracks and Cadence</a></li><li><a href="camera-stage.html">Camera Stage</a></li><li><a href="audio.html">Audio, BPM and snap</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Organize</div><ul class="nav-list"><li><a href="layers-takes.html">Search, Layers and Takes</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Reference</div><ul class="nav-list"><li><a href="reference.html">Preferences and shortcuts</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>Keyframes and F-Curve</h1>
+<p>The F-Curve panel starts <strong>OFF by default</strong> so it stays out of your way until you need to refine motion curves. Click the F-Curve icon on the toolbar or <kbd>Alt</kbd> + <strong>Click</strong> any layer row to toggle it open or closed.</p>
+
+<p>In Preferences → F-Curve → Layout, choose Split view (default) or Replace timeline. In Replace timeline mode, click ‹ Timeline in the upper left or click the F-Curve icon again to return to the layer list.</p>
+<figure>
+  <img src="img/03_fcurve_workflow_en.png" alt="F-Curve editor, live handle influence percentage and Work Area">
+  <figcaption>Expanded parameters, blue Work Area bar, live Out / In influence readout, and Compact F-Curve tools.</figcaption>
+</figure>
+
+<h2 id="keys" class="first">Revealing and selecting keyframes</h2>
+<ul>
+  <li><kbd>U</kbd>: Toggle only keyframed tracks on the selected layer(s), including auto-nested Tag, Material, and Field tracks.</li>
+  <li><kbd>UU</kbd>: Expand all keyframed tracks across every layer in the scene.</li>
+  <li><kbd>P</kbd> / <kbd>R</kbd> / <kbd>S</kbd>: Expand Position, Rotation, or Scale.</li>
+  <li><strong>No unwanted select-all:</strong> Selecting a layer or pressing <kbd>U</kbd> does not auto-select every keyframe, so you can immediately grab and move a single key. Use <kbd>Shift</kbd> + <kbd>Alt</kbd> + <strong>Click</strong> on a key if you want to select all keys on that track.</li>
+</ul>
+
+<h2 id="editor">Editing curves and interpolation</h2>
+<p>Drag keys horizontally to change time or vertically to change value; hold <kbd>Shift</kbd> to lock to one axis. Apply interpolation modes from the left tool area (switch between <strong>Standard</strong> and <strong>Compact</strong> icon sizes in <strong>Preferences → F-Curve</strong>):</p>
+<ul>
+  <li><strong>Spline</strong> (smooth curve), <strong>Linear</strong> (straight line), <strong>Step</strong> (hold value until next key, <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd>).</li>
+  <li><strong>Segment scope:</strong> Select two adjacent keys and right-click an interpolation icon → <strong>Only between adjacent selected keys</strong> to limit changes to that span.</li>
+  <li><strong>Easy Ease shortcuts:</strong> <kbd>F9</kbd> (both sides), <kbd>Shift</kbd> + <kbd>F9</kbd> (Ease In), <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F9</kbd> (Ease Out).</li>
+</ul>
+
+<h2 id="prev-next">Prev and Next tangent alignment</h2>
+<p>Select an interior key. Unlock the keys and change any adjacent Step segments first. For multiple keys, leave at least one unselected key between them.</p>
+<h3>Prev: linear into smooth acceleration</h3>
+<p>Select a middle keyframe and click <strong>Prev</strong>. The incoming span becomes linear and the outgoing handle aligns along that exact slope, letting motion accelerate without stalling.</p>
+<div class="pair">
+  <figure><img src="img/Guide-PrevBefore.png" alt="Curve before applying Prev"><figcaption>Before Prev</figcaption></figure>
+  <figure><img src="img/Guide-PrevAligned.png" alt="Curve after applying Prev"><figcaption>After Prev</figcaption></figure>
+</div>
+
+<h3>Next: smooth deceleration into constant speed</h3>
+<p>Select a middle keyframe and click <strong>Next</strong>. The outgoing span becomes linear and the incoming handle aligns along that slope so motion exits smoothly without coming to a dead stop.</p>
+<div class="pair">
+  <figure><img src="img/Guide-NextBefore.png" alt="Curve before applying Next"><figcaption>Before Next</figcaption></figure>
+  <figure><img src="img/Guide-NextAligned.png" alt="Curve after applying Next"><figcaption>After Next</figcaption></figure>
+</div>
+
+<h2 id="handles">Handles and live Influence %</h2>
+<p>Hovering or dragging any bezier handle shows an After Effects equivalent <strong>Out / In XX%</strong> readout directly beside the handle.</p>
+<figure>
+  <img src="img/Guide-EaseHandle.png" alt="Dragging a bezier handle horizontally with Shift">
+  <figcaption>Hold Shift while dragging a handle to keep it flat for a smooth ease-in.</figcaption>
+</figure>
+<ul>
+  <li><kbd>Shift</kbd> + <strong>Drag</strong>: Lock handle horizontally.</li>
+  <li><kbd>Alt</kbd> + <strong>Drag</strong>: Link the opposite handle symmetrically.</li>
+  <li><kbd>Ctrl</kbd> + <strong>Drag</strong>: Align with the opposite linear slope.</li>
+  <li><strong>Right-click handle or key:</strong> Zero one or both handles (length 0) or reset to Auto.</li>
+  <li><strong>Handle tools:</strong> Mirror, Flat, Smooth, Auto, Clamp (anti-overshoot), and Break (unlink sides).</li>
+</ul>
+
+<h2 id="workarea">AE-style Work Area</h2>
+<p>Press <kbd>B</kbd> to set the preview start to the playhead, <kbd>N</kbd> to set the preview end, or drag either end of the blue Work Area bar at the top of the ruler. Press <kbd>Shift</kbd> + <kbd>B</kbd> (or double-click the top of the ruler) to reset to the full document range.</p>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="interface.html">← Interface and toolbar</a></span>
+      <span><a href="cadence.html">Nested tracks and Cadence →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D is a trademark of Maxon Computer GmbH.</footer>
+  </main>
+
+  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#keys">Revealing and selecting keyframes</a></li><li><a href="#editor">Editing curves and interpolation</a></li><li><a href="#prev-next">Prev and Next tangent alignment</a></li><li><a href="#handles">Handles and live Influence %</a></li><li><a href="#workarea">AE-style Work Area</a></li></ul></aside>
+</div>
+
+<script src="assets/search-en.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

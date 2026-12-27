@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インストールと初期設定 · Layer Timeline ヘルプ</title>
+<meta name="description" content="Cinema 4D 2027 への導入手順、初回の標準タイムライン Undock 設定、非侵襲設計について。">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">目次</button>
+  <a class="brand" href="index.html">
+    <img src="../img/icon.png" alt="">
+    <span>Layer Timeline ヘルプ</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="ヘルプを検索 ( / )" aria-label="ヘルプを検索 ( / )" data-base="" data-empty="該当する項目がありません" autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="../film.html">PV</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">ダウンロード</a>
+    <a class="lang-link" href="../getting-started.html">English</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">はじめに</div><ul class="nav-list"><li><a href="index.html">ホーム</a></li><li><a href="getting-started.html" class="active">インストールと初期設定</a></li><li><a href="interface.html">画面とツールバー</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">アニメーション</div><ul class="nav-list"><li><a href="fcurve.html">キーフレームと F-Curve</a></li><li><a href="cadence.html">入れ子トラックと Cadence</a></li><li><a href="camera-stage.html">Camera Stage (カメラ自動切替)</a></li><li><a href="audio.html">音声・BPM・ビートスナップ</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">整理と連携</div><ul class="nav-list"><li><a href="layers-takes.html">検索・レイヤー・Take 連携</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">リファレンス</div><ul class="nav-list"><li><a href="reference.html">設定・ショートカット・履歴</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>インストールと初期設定</h1>
+<p>Layer Timeline は Windows 版 Cinema 4D 2027 で動作し、シーンには Cinema 4D 標準のトラック・データのみを記録します。</p>
+
+<h2 id="install" class="first">インストール手順</h2>
+<ol>
+  <li><a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> から <code>LayerTimeline-PhotonS-2027-01-Standard.zip</code> をダウンロードして解凍します。</li>
+  <li>Cinema 4D で <strong>編集 → 一般設定 → 設定フォルダを開く</strong> を開き、Cinema 4D を終了します。</li>
+  <li>旧版の <code>LayerTimeline</code> がある場合は <code>plugins</code> フォルダの外へ退避し、新しい <code>LayerTimeline</code> フォルダを <code>plugins</code> 内へ入れます。</li>
+  <li>Cinema 4D を再起動し、<kbd>Shift</kbd> + <kbd>C</kbd> で <strong>Layer Timeline</strong> を検索して起動します。</li>
+</ol>
+
+<div class="note">
+  <p><strong>署名の検証（任意・PowerShell）：</strong> 同リリースの <code>.sig</code> と <code>Verify.ps1</code> を ZIP と同じフォルダに置き、<code>.\Verify.ps1 .\LayerTimeline-PhotonS-2027-01-Standard.zip</code> を実行すると正規ビルドか検証できます。</p>
+</div>
+
+<h2 id="undock">初回セットアップ：標準タイムラインの Undock</h2>
+<p>Layer Timeline はキー選択を Cinema 4D 標準タイムラインと同期するため、標準機能や外部イージングツールとそのまま併用できます。</p>
+<p>初期状態のレイアウトで初めて左上の <strong>◇ ボタン（標準タイムライン同期）</strong> を押すと、標準タイムラインが下から出現します。標準タイムライン左上の <strong>≡</strong> メニューから <strong>Undock</strong> を実行すると、以降は標準タイムラインが自動で最小化され裏で連携します。</p>
+<p>並べて表示したい場合や起動時の自動同期を設定したい場合は、<strong>◇ アイコンを右クリック</strong> または <strong>Preferences（歯車）→ 一般設定</strong> から変更できます。</p>
+
+<h2 id="docking">標準タイムラインのように下端ドック開閉</h2>
+<p>Layer Timeline を画面下端へドックしてレイアウト保存しておくと、コマンドアイコンを押すだけで標準タイムライン同様に下からスッキリ収納・展開できます。収納中は軽量化のため更新を停止します。</p>
+
+<h2 id="native">Layer Timeline がない環境での再生</h2>
+<p>次の機能は Cinema 4D 標準のデータとして保存されます。別の PC やレンダーファームに渡す際は、変換後の WAV を含む外部素材を同梱し、必要なプラグインとファイルパスも確認してください。</p>
+<ul>
+  <li><strong>表示区間（IN / OUT）：</strong> 標準の Editor / Render 表示トラックのステップキー。</li>
+  <li><strong>Camera Stage：</strong> 標準の Stage オブジェクト 1 つでカメラ切替を管理。</li>
+  <li><strong>音声・メトロノーム：</strong> Render Settings の <strong>Include Sound</strong> に対応した標準 <code>CTsound</code> トラック。</li>
+  <li><strong>色分け・Take：</strong> 標準の C4D レイヤーおよび標準 Take システム。</li>
+</ul>
+<div class="note warn">
+  <p><strong>初めて試すときの注意：</strong> 表示区間はオブジェクトの表示トラックにキーを記録します。大切なシーンはバックアップを取ってからお試しください。表示キーは <strong>Layer → 表示区間をリセット</strong> からいつでも安全に消去できます。</p>
+</div>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="index.html">← ホーム</a></span>
+      <span><a href="interface.html">画面とツールバー →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D は Maxon Computer GmbH の登録商標です。</footer>
+  </main>
+
+  <aside class="toc" aria-label="このページの内容"><div class="toc-title">このページの内容</div><ul><li><a href="#install">インストール手順</a></li><li><a href="#undock">初回セットアップ：標準タイムラインの Undock</a></li><li><a href="#docking">標準タイムラインのように下端ドック開閉</a></li><li><a href="#native">プラグインを外しても壊れない非侵襲設計</a></li></ul></aside>
+</div>
+
+<script src="../assets/search-ja.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

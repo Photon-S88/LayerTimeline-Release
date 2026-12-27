@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nested tracks and Cadence · Layer Timeline Help</title>
+<meta name="description" content="Auto-nested Tag, Material, Shader, and Field Layer tracks, collapsed summary keys, and the Cadence timing tool.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">Contents</button>
+  <a class="brand" href="index.html">
+    <img src="img/icon.png" alt="">
+    <span>Layer Timeline Help</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="Search the help ( / )" aria-label="Search the help ( / )" data-base="" data-empty="No matching topics." autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="film.html">Trailer</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">Download</a>
+    <a class="lang-link" href="ja/cadence.html">日本語</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">Start</div><ul class="nav-list"><li><a href="index.html">Home</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="interface.html">Interface and toolbar</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Animate</div><ul class="nav-list"><li><a href="fcurve.html">Keyframes and F-Curve</a></li><li><a href="cadence.html" class="active">Nested tracks and Cadence</a></li><li><a href="camera-stage.html">Camera Stage</a></li><li><a href="audio.html">Audio, BPM and snap</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Organize</div><ul class="nav-list"><li><a href="layers-takes.html">Search, Layers and Takes</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Reference</div><ul class="nav-list"><li><a href="reference.html">Preferences and shortcuts</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>Nested tracks and Cadence</h1>
+<p>Layer Timeline automatically surfaces secondary animated elements beneath their parent object only when they actually have keyframes, and pairs with <strong>Cadence</strong> for fast multi-layer timing adjustments.</p>
+
+<figure>
+  <img src="img/04_cadence_nested_en.png" alt="Auto-nested tag track and Cadence live preview">
+  <figcaption>Keyed tag track nested under its parent object alongside Cadence live preview staggering multiple bars.</figcaption>
+</figure>
+
+<h2 id="nested" class="first">Auto-nested Tag, Material, Shader and Field tracks</h2>
+<ul>
+  <li><strong>Zero-clutter rule:</strong> Tags (<code>T</code>), Materials (<code>M</code>, including Redshift shader nodes), Shaders (<code>S</code>), and Field Layers (<code>F</code>, on Effectors, Deformers, and Tags) appear beneath their parent object <em>only when keyframed</em>. Unkeyed items add zero rows and zero overhead.</li>
+  <li><strong>Shared materials deduplicated:</strong> If multiple objects share one material, moving or easing keys updates the track once without double-shifting.</li>
+  <li><strong>Lock inheritance:</strong> Locking a parent object automatically protects its nested Tag, Material, and Field tracks.</li>
+</ul>
+
+<h2 id="summary">Collapsed summary keys</h2>
+<p>When a layer row is collapsed, subtle anti-aliased gray diamonds along its bar preview every keyframe position across all of its tracks (including nested Tag/Material/Field keys). Summary keys are read-only so you can inspect timing at a glance without accidentally nudging keys.</p>
+
+<h2 id="cadence">Cadence: 12 timing modes in 4 groups</h2>
+<p>Click the steps icon on the toolbar to open <strong>Cadence</strong>. Choose whether to affect <strong>Layer</strong> spans or selected <strong>Keyframe</strong> timings, set the step interval (default <code>1 F</code>), and pick from 4 groups:</p>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Group</th><th>Modes</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Sequence</strong></td><td>Stagger (default), Chain, Offset</td><td>Place starts at even intervals, chain each layer after the previous end, or add incremental offsets.</td></tr>
+      <tr><td><strong>Align</strong></td><td>Align Start, Align End, Distribute</td><td>Snap all starts/ends together or distribute evenly across the existing range.</td></tr>
+      <tr><td><strong>Transform</strong></td><td>Reverse Order, Time Reverse, Time Stretch</td><td>Invert stacking order, reverse keyframe timing (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd>), or stretch selected ranges.</td></tr>
+      <tr><td><strong>Random</strong></td><td>Random, Shuffle, Reroll</td><td>Offset starts within a range, swap start positions, or preview new random seeds non-destructively.</td></tr>
+    </tbody>
+  </table>
+</div>
+<ul>
+  <li><strong>Interactive Live Preview:</strong> Drag the left/right dots to reshape spacing or middle handles to curve distribution before clicking <strong>Apply</strong>. Hold <kbd>Shift</kbd> while dragging to adjust a single row.</li>
+  <li><strong>Compact mode and icon customization:</strong> Open <strong>Preferences → Cadence</strong> to hide unused mode buttons or disable the Live Preview canvas for a slim command bar.</li>
+</ul>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="fcurve.html">← Keyframes and F-Curve</a></span>
+      <span><a href="camera-stage.html">Camera Stage →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D is a trademark of Maxon Computer GmbH.</footer>
+  </main>
+
+  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#nested">Auto-nested Tag, Material, Shader and Field tracks</a></li><li><a href="#summary">Collapsed summary keys</a></li><li><a href="#cadence">Cadence: 12 timing modes in 4 groups</a></li></ul></aside>
+</div>
+
+<script src="assets/search-en.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

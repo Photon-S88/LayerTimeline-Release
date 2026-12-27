@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>設定・ショートカット・履歴 · Layer Timeline ヘルプ</title>
+<meta name="description" content="Preferences の全タブ解説、マーカー、ショートカット完全一覧、トラブルシューティング、更新履歴。">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">目次</button>
+  <a class="brand" href="index.html">
+    <img src="../img/icon.png" alt="">
+    <span>Layer Timeline ヘルプ</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="ヘルプを検索 ( / )" aria-label="ヘルプを検索 ( / )" data-base="" data-empty="該当する項目がありません" autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="../film.html">PV</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">ダウンロード</a>
+    <a class="lang-link" href="../reference.html">English</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">はじめに</div><ul class="nav-list"><li><a href="index.html">ホーム</a></li><li><a href="getting-started.html">インストールと初期設定</a></li><li><a href="interface.html">画面とツールバー</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">アニメーション</div><ul class="nav-list"><li><a href="fcurve.html">キーフレームと F-Curve</a></li><li><a href="cadence.html">入れ子トラックと Cadence</a></li><li><a href="camera-stage.html">Camera Stage (カメラ自動切替)</a></li><li><a href="audio.html">音声・BPM・ビートスナップ</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">整理と連携</div><ul class="nav-list"><li><a href="layers-takes.html">検索・レイヤー・Take 連携</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">リファレンス</div><ul class="nav-list"><li><a href="reference.html" class="active">設定・ショートカット・履歴</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>設定・ショートカット・履歴</h1>
+
+<h2 id="prefs" class="first">Preferences（歯車アイコン）各タブ</h2>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th>タブ</th><th>主な設定項目</th></tr></thead>
+    <tbody>
+      <tr><td><strong>General（一般設定）</strong></td><td><strong>言語</strong>（<code>Auto</code> / <code>English</code> / <code>日本語</code>・再起動不要で即時切替）、ダーク/ライトテーマ、行の高さ（標準 / 小さい）、User Mode の Delete 動作、Scrub ボタン表示、起動時自動同期、Windows 11 タスクバー非表示。</td></tr>
+      <tr><td><strong>Toolbar</strong></td><td>ツールバー各アイコンの表示 ON/OFF、並び替え、プリセット保存・読込。</td></tr>
+      <tr><td><strong>F-Curve</strong></td><td>表示形式（<strong>上下分割（標準）</strong> / <strong>タイムラインと切り替え</strong>・左上 <code>‹ Timeline</code> で復帰）、ボタンサイズ（Standard / Compact）、ラベル文字表示（既定 OFF・Compact 時は常に非表示）、表示ツールの選択。</td></tr>
+      <tr><td><strong>Cadence</strong></td><td>表示するモードアイコンの個別 ON/OFF、ライブプレビュー領域の表示 ON/OFF。</td></tr>
+      <tr><td><strong>Plugins</strong></td><td>外部イージングツール（<a href="https://aescripts.com/motion-manager/" target="_blank" rel="noopener">Motion Manager</a> 等）の起動ボタン割当（未設定時はツールバー非表示）。</td></tr>
+      <tr><td><strong>Update</strong></td><td>GitHub Releases へ HTTPS 接続して最新版の有無を確認し、配布ページを開きます。</td></tr>
+      <tr><td><strong>About</strong></td><td>バージョン情報、ヘルプリンク、制作者リンク（Photon-S / Koji Iida）。</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="markers">マーカー</h2>
+<p><kbd>M</kbd> キーまたは旗アイコンで現在位置にマーカーを追加・編集します。ドラッグで移動、ダブルクリックで名前・コメント・色を編集できます。コメント表示切替や全削除はツールバーのマーカーアイコン右クリックメニューから行えます。</p>
+
+<h2 id="shortcuts">ショートカット一覧</h2>
+<p>Layer Timeline 内をクリックしてから操作します。数値入力は <kbd>Enter</kbd> で確定、<kbd>Esc</kbd> で取り消します。</p>
+
+<h3>レイヤーと時間軸</h3>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th>キー・操作</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Alt</kbd> + <kbd>[</kbd> / <kbd>Alt</kbd> + <kbd>]</kbd></td><td>現在位置を開始（IN）/ 終了（OUT）に設定</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>選択レイヤーを複製</td></tr>
+      <tr><td><kbd>P</kbd> / <kbd>R</kbd> / <kbd>S</kbd></td><td>位置 / 回転 / スケールを展開</td></tr>
+      <tr><td><kbd>U</kbd> / <kbd>UU</kbd></td><td>キーのある項目を開閉（選択）/ 全レイヤー展開</td></tr>
+      <tr><td><kbd>J</kbd> / <kbd>K</kbd></td><td>前 / 次のキーへ移動</td></tr>
+      <tr><td><kbd>F</kbd> / <kbd>G</kbd></td><td>1 フレーム戻る / 進む（Scrub ON 時のみ音声プレビュー）</td></tr>
+      <tr><td><kbd>M</kbd></td><td>現在位置にマーカーを追加・編集</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>検索バーを開閉</td></tr>
+      <tr><td><kbd>Alt</kbd> + クリック（レイヤー）</td><td>F-Curve エディタを開閉</td></tr>
+      <tr><td><kbd>B</kbd> / <kbd>N</kbd> / <kbd>Shift</kbd> + <kbd>B</kbd></td><td>ワークエリア開始 / 終了 / 全範囲へリセット</td></tr>
+      <tr><td>中ドラッグ</td><td>時間軸を横移動（AE 基準）</td></tr>
+      <tr><td>ホイール / <kbd>Alt</kbd> + ホイール</td><td>レイヤー上下スクロール / 時間軸の拡大・縮小</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>キーフレーム・補間・ドラッグ補助</h3>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th>キー・操作</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>Ctrl</kbd> + <kbd>V</kbd></td><td>コピー / 間隔を保ち現在位置に貼付</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd></td><td>選択キーの時間を反転</td></tr>
+      <tr><td><kbd>Shift</kbd> + <kbd>Alt</kbd> + クリック（キー）</td><td>そのトラックの全キーを一括選択</td></tr>
+      <tr><td><kbd>F9</kbd> / <kbd>Shift</kbd> + <kbd>F9</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F9</kbd></td><td>Easy Ease / Ease In / Ease Out</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd></td><td>Step 補間（次のキーまで値を保持）</td></tr>
+      <tr><td><kbd>Shift</kbd> + ドラッグ（数値 / キー / ハンドル / Cadence）</td><td>微調整 / 軸固定 / 水平固定 / Cadence 個別行移動</td></tr>
+      <tr><td><kbd>Alt</kbd> + ドラッグ / <kbd>Ctrl</kbd> + ドラッグ（ハンドル）</td><td>反対側連動 / 反対側の直線に揃える</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="troubleshooting">トラブルシューティング</h2>
+<ul>
+  <li><strong>MP3 が読み込めない：</strong> WAV はそのまま利用できます。MP3 変換には <code>ffmpeg</code> を導入して PATH を通すか、16bit PCM WAV へ変換してご利用ください。</li>
+  <li><strong>対応環境：</strong> Windows / Cinema 4D 2027 で確認済みです。macOS や旧バージョンは未検証です。</li>
+  <li><strong>不具合報告：</strong> <strong>拡張 → コンソール</strong> のエラー内容と C4D バージョンを添えて GitHub Issues 等へご連絡ください。</li>
+</ul>
+
+<h2 id="changelog">更新履歴</h2>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th>日付</th><th>バージョン</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>2026-12-27</td><td><strong>v1.4.0</strong></td><td>1 本のプラグインで日英バイリンガル完全対応（Auto で C4D 言語自動判定＋Preferences ライブ切替）、F-Curve の上下分割 / タイムライン切替モード追加、2 秒ウィンドウ読み込みによる音声スクラブ省メモリ化＆キャッシュ上限化、Win11 最小化チラつき防止、GitHub Pages 公式ヘルプ（英/日・全文検索）および 60fps チャプター付き紹介動画（PV）を新設。</td></tr>
+      <tr><td>2026-12-25</td><td>v1.3.5</td><td><code>Take → User</code> 同期ボタン追加（1 回 Undo 対応）、<code>User → Take</code> 改称、GitHub Releases 更新確認接続。</td></tr>
+      <tr><td>2026-12-25</td><td>v1.3.3 – 1.3.4</td><td>Camera Stage 自動切替、検索＆種別フィルタ、再生ヘッド同期、Alt+クリック F-Curve 開閉、Compact ツール、IN/OUT ロック、AE ホイール、Cadence 刷新、Update / About タブ。</td></tr>
+      <tr><td>2026-12-24</td><td>v1.3.0 – 1.3.2</td><td>タグ・マテリアル・シェーダー・フィールド自動入れ子、サマリーキー、ビート＆マーカースナップ、AE ワークエリア、インフルエンス率表示、ドック折りたたみ、U/UU 修正。</td></tr>
+      <tr><td>2026-12-22 – 24</td><td>v1.0 – 1.2.0</td><td>初版、WAV/MP3 波形、BPM 自動測定＆メトロノーム、C4D レイヤー双方向同期、User Mode テイク連携、マルチウィンドウ。</td></tr>
+    </tbody>
+  </table>
+</div>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="layers-takes.html">← 検索・レイヤー・Take 連携</a></span>
+      <span></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D は Maxon Computer GmbH の登録商標です。</footer>
+  </main>
+
+  <aside class="toc" aria-label="このページの内容"><div class="toc-title">このページの内容</div><ul><li><a href="#prefs">Preferences（歯車アイコン）各タブ</a></li><li><a href="#markers">マーカー</a></li><li><a href="#shortcuts">ショートカット一覧</a></li><li><a href="#troubleshooting">トラブルシューティング</a></li><li><a href="#changelog">更新履歴</a></li></ul></aside>
+</div>
+
+<script src="../assets/search-ja.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

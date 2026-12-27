@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キーフレームと F-Curve · Layer Timeline ヘルプ</title>
+<meta name="description" content="U/UU キー展開、Alt+クリック F-Curve 開閉、インフルエンス率表示、Prev/Next 補間、AE 風ワークエリア。">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">目次</button>
+  <a class="brand" href="index.html">
+    <img src="../img/icon.png" alt="">
+    <span>Layer Timeline ヘルプ</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="ヘルプを検索 ( / )" aria-label="ヘルプを検索 ( / )" data-base="" data-empty="該当する項目がありません" autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="../film.html">PV</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">ダウンロード</a>
+    <a class="lang-link" href="../fcurve.html">English</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">はじめに</div><ul class="nav-list"><li><a href="index.html">ホーム</a></li><li><a href="getting-started.html">インストールと初期設定</a></li><li><a href="interface.html">画面とツールバー</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">アニメーション</div><ul class="nav-list"><li><a href="fcurve.html" class="active">キーフレームと F-Curve</a></li><li><a href="cadence.html">入れ子トラックと Cadence</a></li><li><a href="camera-stage.html">Camera Stage (カメラ自動切替)</a></li><li><a href="audio.html">音声・BPM・ビートスナップ</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">整理と連携</div><ul class="nav-list"><li><a href="layers-takes.html">検索・レイヤー・Take 連携</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">リファレンス</div><ul class="nav-list"><li><a href="reference.html">設定・ショートカット・履歴</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>キーフレームと F-Curve</h1>
+<p>F-Curve エディタは <strong>既定 OFF</strong> です。必要なときだけツールバーの F-Curve アイコン、または任意のレイヤーを <kbd>Alt</kbd> + <strong>クリック</strong> して瞬時に開閉できます。</p>
+
+<p>歯車 → F-Curve → 表示形式で、標準の「上下分割」と「タイムラインと切り替え」を選べます。切り替え時は F-Curve が一覧の領域まで広がります。左上の「‹ Timeline」または F-Curve アイコンで一覧に戻ります。</p>
+<figure>
+  <img src="../img/03_fcurve_workflow_ja.png" alt="F-Curve エディタ・インフルエンス率・ワークエリア">
+  <figcaption>パラメータ展開、ルーラー上部の青いワークエリアバー、リアルタイムの Out / In % 表示、Compact 補間ツール。</figcaption>
+</figure>
+
+<h2 id="keys" class="first">キー展開と単一キー編集</h2>
+<ul>
+  <li><kbd>U</kbd>：選択レイヤーのキーがある項目（自動入れ子のタグ・マテリアル・フィールド含む）だけを開閉。</li>
+  <li><kbd>UU</kbd>：シーン内全レイヤーのキーがある項目を一括展開。</li>
+  <li><kbd>P</kbd> / <kbd>R</kbd> / <kbd>S</kbd>：位置 / 回転 / スケールを展開。</li>
+  <li><strong>全キー自動選択なし：</strong> レイヤー選択や <kbd>U</kbd> 展開で全キーを自動選択しないため、すぐに 1 つのキーを微調整できます。トラック内の全キーを一括選択したいときは <kbd>Shift</kbd> + <kbd>Alt</kbd> + <strong>クリック</strong> を使います。</li>
+</ul>
+
+<h2 id="editor">カーブ編集と補間モード</h2>
+<p>キーを左右ドラッグで時間、上下ドラッグで値を変更（<kbd>Shift</kbd> で軸固定）。左側のツールサイズは <strong>Preferences → F-Curve</strong> で <strong>Standard</strong> / <strong>Compact</strong> を選べます。</p>
+<ul>
+  <li><strong>Spline</strong>（曲線）、<strong>Linear</strong>（直線）、<strong>Step</strong>（次のキーまで値を保持、<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd>）。</li>
+  <li><strong>区間限定：</strong> 隣り合う 2 キーを選び、補間アイコン右クリック →「隣り合う選択キー間のみ」。</li>
+  <li><strong>Easy Ease：</strong> <kbd>F9</kbd>（両側）、<kbd>Shift</kbd> + <kbd>F9</kbd>（Ease In）、<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F9</kbd>（Ease Out）。</li>
+</ul>
+
+<h2 id="prev-next">Prev と Next（等速と加減速の自然な接続）</h2>
+<p>前後に区間のある中間キーを選びます。Step 区間やロックを解除し、複数選ぶ場合は隣り合うキーを避けてください。</p>
+<h3>Prev：等速からそのまま加速へ</h3>
+<p>中間キーを選んで <strong>Prev</strong> を押すと、前の区間が直線になり右ハンドルがその延長に揃います。速度を落とさずにカーブへ入れます。</p>
+<div class="pair">
+  <figure><img src="../img/Guide-PrevBefore.png" alt="Prev 適用前"><figcaption>適用前</figcaption></figure>
+  <figure><img src="../img/Guide-PrevAligned.png" alt="Prev 適用後"><figcaption>適用後</figcaption></figure>
+</div>
+
+<h3>Next：減速からそのまま等速へ</h3>
+<p>中間キーを選んで <strong>Next</strong> を押すと、後ろの区間が直線になり左ハンドルがその延長に揃います。減速後も止まらずに進みます。</p>
+<div class="pair">
+  <figure><img src="../img/Guide-NextBefore.png" alt="Next 適用前"><figcaption>適用前</figcaption></figure>
+  <figure><img src="../img/Guide-NextAligned.png" alt="Next 適用後"><figcaption>適用後</figcaption></figure>
+</div>
+
+<h2 id="handles">ハンドル操作とインフルエンス率（%）</h2>
+<p>ベジェハンドルのホバー・ドラッグ中は、AE 相当の <strong>Out / In XX%</strong> をハンドル横にリアルタイム表示します。</p>
+<figure>
+  <img src="../img/Guide-EaseHandle.png" alt="Shift ドラッグでハンドルを水平に伸ばす例">
+  <figcaption>Shift を押しながらハンドルを水平に伸ばすと、動き出しをゆっくりにできます。</figcaption>
+</figure>
+<ul>
+  <li><kbd>Shift</kbd> + <strong>ドラッグ</strong>：ハンドルを水平に固定。</li>
+  <li><kbd>Alt</kbd> + <strong>ドラッグ</strong>：反対側のハンドルも左右連動。</li>
+  <li><kbd>Ctrl</kbd> + <strong>ドラッグ</strong>：反対側の直線傾きに揃える。</li>
+  <li><strong>ハンドル／キーを右クリック：</strong> 片側・両側のハンドルを長さ 0 にする、または Auto へ復元。</li>
+  <li><strong>ハンドルツール：</strong> Mirror（左右対称）、Flat（水平）、Smooth（傾き揃え）、Auto、Clamp（行き過ぎ抑制）、Break（左右分離）。</li>
+</ul>
+
+<h2 id="workarea">AE 風ワークエリア（プレビュー範囲）</h2>
+<p><kbd>B</kbd> で開始位置、<kbd>N</kbd> で終了位置を現在フレームに設定できます。ルーラー上部の青いバーの端をドラッグしても調整でき、<kbd>Shift</kbd> + <kbd>B</kbd>（またはルーラー上部ダブルクリック）で全範囲へリセットします。</p>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="interface.html">← 画面とツールバー</a></span>
+      <span><a href="cadence.html">入れ子トラックと Cadence →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D は Maxon Computer GmbH の登録商標です。</footer>
+  </main>
+
+  <aside class="toc" aria-label="このページの内容"><div class="toc-title">このページの内容</div><ul><li><a href="#keys">キー展開と単一キー編集</a></li><li><a href="#editor">カーブ編集と補間モード</a></li><li><a href="#prev-next">Prev と Next（等速と加減速の自然な接続）</a></li><li><a href="#handles">ハンドル操作とインフルエンス率（%）</a></li><li><a href="#workarea">AE 風ワークエリア（プレビュー範囲）</a></li></ul></aside>
+</div>
+
+<script src="../assets/search-ja.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

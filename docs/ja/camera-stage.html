@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera Stage (カメラ自動切替) · Layer Timeline ヘルプ</title>
+<meta name="description" content="After Effects 基準（上のカメラ優先）でカメラレイヤーから自動切替する Camera Stage の使い方。">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">目次</button>
+  <a class="brand" href="index.html">
+    <img src="../img/icon.png" alt="">
+    <span>Layer Timeline ヘルプ</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="ヘルプを検索 ( / )" aria-label="ヘルプを検索 ( / )" data-base="" data-empty="該当する項目がありません" autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="../film.html">PV</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">ダウンロード</a>
+    <a class="lang-link" href="../camera-stage.html">English</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">はじめに</div><ul class="nav-list"><li><a href="index.html">ホーム</a></li><li><a href="getting-started.html">インストールと初期設定</a></li><li><a href="interface.html">画面とツールバー</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">アニメーション</div><ul class="nav-list"><li><a href="fcurve.html">キーフレームと F-Curve</a></li><li><a href="cadence.html">入れ子トラックと Cadence</a></li><li><a href="camera-stage.html" class="active">Camera Stage (カメラ自動切替)</a></li><li><a href="audio.html">音声・BPM・ビートスナップ</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">整理と連携</div><ul class="nav-list"><li><a href="layers-takes.html">検索・レイヤー・Take 連携</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">リファレンス</div><ul class="nav-list"><li><a href="reference.html">設定・ショートカット・履歴</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>Camera Stage（カメラ自動切替）</h1>
+<p>Camera Stage は、After Effects のカメラレイヤーのように時間軸と重なり順からカメラを自動切替する機能です。カメラ切替を使わないシーンに影響しないよう、<strong>既定 OFF</strong> になっています。</p>
+
+<h2 id="enable" class="first">Camera Stage の有効化</h2>
+<p>ツールバーの <strong>カチンコアイコン</strong> を ON にすると、裏で単一の非表示 Stage オブジェクトを管理し、タイムライン最下段にスリムな <strong>Camera Cuts</strong> バーを表示します。</p>
+<p><strong>Automatic Mode</strong>・<strong>User Mode</strong> のどちらでも共通して動作します。</p>
+
+<h2 id="priority">AE 基準（上が優先）と自動 Hold</h2>
+<ul>
+  <li><strong>上のカメラレイヤーが優先：</strong> 各カメラの IN / OUT 区間と並び順から自動判定し、重なった区間ではより上にあるカメラが有効になります。</li>
+  <li><strong>隙間の自動 Hold：</strong> カメラ区間に空きがあってもデフォルトカメラに戻さず、直前のカメラを自動維持します。Camera Cuts バー上にも薄く色を残すため、どのカメラが生きているか一目で分かります。</li>
+  <li><strong>文字コントラスト自動調整：</strong> カメラレイヤーの背景色に応じて文字色を自動で明暗切替します。</li>
+</ul>
+
+<h2 id="coexistence">既存 Stage との共存と右クリックメニュー</h2>
+<ul>
+  <li><strong>競合検知：</strong> シーンに手動の Stage オブジェクトがあり Camera を制御している場合は、勝手に削除せず競合を検知して無効化を提案します（Sky や Environment のみを制御する Stage はそのまま共存します）。</li>
+  <li><strong>バーのみ非表示：</strong> カチンコアイコンを右クリックすると、カメラ自動切替を動かしたまま Camera Cuts バーだけを隠すこともできます。</li>
+</ul>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="cadence.html">← 入れ子トラックと Cadence</a></span>
+      <span><a href="audio.html">音声・BPM・ビートスナップ →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D は Maxon Computer GmbH の登録商標です。</footer>
+  </main>
+
+  <aside class="toc" aria-label="このページの内容"><div class="toc-title">このページの内容</div><ul><li><a href="#enable">Camera Stage の有効化</a></li><li><a href="#priority">AE 基準（上が優先）と自動 Hold</a></li><li><a href="#coexistence">既存 Stage との共存と右クリックメニュー</a></li></ul></aside>
+</div>
+
+<script src="../assets/search-ja.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

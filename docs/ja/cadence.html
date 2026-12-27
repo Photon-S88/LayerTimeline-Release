@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>入れ子トラックと Cadence · Layer Timeline ヘルプ</title>
+<meta name="description" content="タグ・マテリアル・シェーダー・フィールドレイヤーの自動入れ子、サマリーキー、Cadence 12 モード。">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">目次</button>
+  <a class="brand" href="index.html">
+    <img src="../img/icon.png" alt="">
+    <span>Layer Timeline ヘルプ</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="ヘルプを検索 ( / )" aria-label="ヘルプを検索 ( / )" data-base="" data-empty="該当する項目がありません" autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="../film.html">PV</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">ダウンロード</a>
+    <a class="lang-link" href="../cadence.html">English</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">はじめに</div><ul class="nav-list"><li><a href="index.html">ホーム</a></li><li><a href="getting-started.html">インストールと初期設定</a></li><li><a href="interface.html">画面とツールバー</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">アニメーション</div><ul class="nav-list"><li><a href="fcurve.html">キーフレームと F-Curve</a></li><li><a href="cadence.html" class="active">入れ子トラックと Cadence</a></li><li><a href="camera-stage.html">Camera Stage (カメラ自動切替)</a></li><li><a href="audio.html">音声・BPM・ビートスナップ</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">整理と連携</div><ul class="nav-list"><li><a href="layers-takes.html">検索・レイヤー・Take 連携</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">リファレンス</div><ul class="nav-list"><li><a href="reference.html">設定・ショートカット・履歴</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>入れ子トラックと Cadence</h1>
+<p>タグやマテリアル、フィールドにキーが打たれたときだけ親オブジェクト直下へ自動格納し、複数レイヤーのタイミング調整は <strong>Cadence</strong> で直感的に仕上げられます。</p>
+
+<figure>
+  <img src="../img/04_cadence_nested_ja.png" alt="入れ子トラックと Cadence ライブプレビュー">
+  <figcaption>親オブジェクト配下に格納されたタグ（T）トラックと、Cadence ライブプレビューによる時間差配置。</figcaption>
+</figure>
+
+<h2 id="nested" class="first">タグ / マテリアル / シェーダー / フィールドの自動入れ子</h2>
+<ul>
+  <li><strong>未キー時は影響ゼロ：</strong> タグ（<code>T</code>）・マテリアル（<code>M</code>・Redshift ノード対応）・シェーダー（<code>S</code>）・フィールドレイヤー（<code>F</code>・エフェクタ / デフォーマ / タグの FieldList）は、<strong>キーが打たれている時だけ</strong>親オブジェクト配下へ表示されます。</li>
+  <li><strong>共有マテリアルの重複排除：</strong> 複数オブジェクトが同じマテリアルを共有していても、キー移動やイージングが二重適用されません。</li>
+  <li><strong>ロック継承：</strong> 親オブジェクトをロックすると配下のタグ・マテリアル・フィールドも自動保護されます。</li>
+</ul>
+
+<h2 id="summary">折りたたみ行のサマリーキー</h2>
+<p>レイヤーを折りたたんでいる間も、バー上に控えめなグレー ◆ で全トラックのキー位置を一覧表示します。表示専用なので誤ドラッグの心配がありません。</p>
+
+<h2 id="cadence">Cadence：4 カテゴリ・12 モード</h2>
+<p>ツールバーの階段アイコンから <strong>Cadence</strong> を開きます。対象を <strong>Layer</strong>（レイヤー全体）または <strong>Keyframe</strong>（選択キー）から選び、間隔（既定 <code>1 F</code>）を指定して適用します：</p>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th>カテゴリ</th><th>モード</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Sequence</strong></td><td>Stagger（既定）, Chain, Offset</td><td>開始を等間隔に配置、前の終了後へ連結、現在位置から順にずらす。</td></tr>
+      <tr><td><strong>Align</strong></td><td>Align Start, Align End, Distribute</td><td>先頭揃え、末尾揃え、範囲内で均等配置。</td></tr>
+      <tr><td><strong>Transform</strong></td><td>Reverse Order, Time Reverse, Time Stretch</td><td>開始順の逆転、キー時間反転（<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd>）、時間伸縮。</td></tr>
+      <tr><td><strong>Random</strong></td><td>Random, Shuffle, Reroll</td><td>範囲内ランダムずらし、開始位置シャッフル、別パターンの非破壊プレビュー。</td></tr>
+    </tbody>
+  </table>
+</div>
+<ul>
+  <li><strong>ライブプレビュー：</strong> 両端の丸で間隔、中間の丸で配分カーブをドラッグ調整してから <strong>Apply</strong> を押します（<kbd>Shift</kbd> + ドラッグで 1 行のみ移動）。</li>
+  <li><strong>カスタマイズ：</strong> <strong>Preferences → Cadence</strong> から不要なアイコンを非表示にしたり、プレビュー画面を隠してコンパクトな操作バーにできます。</li>
+</ul>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="fcurve.html">← キーフレームと F-Curve</a></span>
+      <span><a href="camera-stage.html">Camera Stage (カメラ自動切替) →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D は Maxon Computer GmbH の登録商標です。</footer>
+  </main>
+
+  <aside class="toc" aria-label="このページの内容"><div class="toc-title">このページの内容</div><ul><li><a href="#nested">タグ / マテリアル / シェーダー / フィールドの自動入れ子</a></li><li><a href="#summary">折りたたみ行のサマリーキー</a></li><li><a href="#cadence">Cadence：4 カテゴリ・12 モード</a></li></ul></aside>
+</div>
+
+<script src="../assets/search-ja.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

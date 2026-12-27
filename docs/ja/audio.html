@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音声・BPM・ビートスナップ · Layer Timeline ヘルプ</title>
+<meta name="description" content="WAV / MP3 波形レーン、BPM 自動測定、メトロノーム、ビートスナップ、スクラブ音と通常再生の違い。">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">目次</button>
+  <a class="brand" href="index.html">
+    <img src="../img/icon.png" alt="">
+    <span>Layer Timeline ヘルプ</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="ヘルプを検索 ( / )" aria-label="ヘルプを検索 ( / )" data-base="" data-empty="該当する項目がありません" autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="../film.html">PV</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">ダウンロード</a>
+    <a class="lang-link" href="../audio.html">English</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">はじめに</div><ul class="nav-list"><li><a href="index.html">ホーム</a></li><li><a href="getting-started.html">インストールと初期設定</a></li><li><a href="interface.html">画面とツールバー</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">アニメーション</div><ul class="nav-list"><li><a href="fcurve.html">キーフレームと F-Curve</a></li><li><a href="cadence.html">入れ子トラックと Cadence</a></li><li><a href="camera-stage.html">Camera Stage (カメラ自動切替)</a></li><li><a href="audio.html" class="active">音声・BPM・ビートスナップ</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">整理と連携</div><ul class="nav-list"><li><a href="layers-takes.html">検索・レイヤー・Take 連携</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">リファレンス</div><ul class="nav-list"><li><a href="reference.html">設定・ショートカット・履歴</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>音声・BPM・ビートスナップ</h1>
+<p>オブジェクトマネージャに余計な Null を出さず、タイムライン下部に専用の波形レーンを表示します。Render Settings の <strong>Include Sound</strong>（Viewport Render 等）にも標準対応しています。</p>
+
+<h2 id="load" class="first">読み込み・差し替え・音量</h2>
+<ul>
+  <li>ツールバーの <strong>♪ アイコン</strong> で波形レーンの表示 / 非表示を切り替えます（非表示にしても再生・BPM 機能は継続します）。</li>
+  <li>空欄をクリックして <strong>WAV</strong> または <strong>MP3</strong> を読み込みます（WAV は標準対応、MP3 変換には <code>ffmpeg</code> が必要です）。</li>
+  <li>読込後はタイトル欄をクリックしても誤ってダイアログが開きません。差し替え・BPM 数値入力・オフセット調整・拍子変更・グリッド線表示切替はすべて <strong>波形レーンを右クリック</strong> して行います。</li>
+  <li><strong>位置ロック：</strong> 初期配置は 0F・位置ロック ON（誤ドラッグ防止）。左上の鍵アイコンで解除すると波形の開始位置をドラッグ移動できます。</li>
+  <li><strong>音量と高さ：</strong> <strong>Vol</strong> ドラッグで音量を変更（波形の高さもリアルタイム連動、0% で 1 本線）。上端ドラッグでレーン高さを調整できます。</li>
+</ul>
+
+<h2 id="bpm">BPM 自動測定・1拍目設定・メトロノーム</h2>
+<ul>
+  <li><strong>BPM 測定：</strong> 楽曲のオンセットからテンポを自動推定してメトロノームへ反映します。</li>
+  <li><strong>1拍目をここに：</strong> 再生ヘッドの現在フレームをメトロノームの 1 拍目開始位置に合わせます。</li>
+  <li><strong>Metro / V %：</strong> クリック音の ON/OFF と音量を調整します。右クリックでビートグリッド線だけを消してクリック音のみ鳴らすこともできます。</li>
+</ul>
+
+<h2 id="snap">ビート＆マーカースナップ</h2>
+<p>波形レーン左下の <strong>Snap</strong> ボタン（または <strong>Audio</strong> メニュー）を ON にすると、キー・バー端・音声開始位置・ワークエリア端のドラッグ時にメトロノーム拍やマーカーへ吸着し、金色のガイド線が表示されます。</p>
+
+<h2 id="scrub">オーディオスクラブと通常再生</h2>
+<ul>
+  <li><strong>Scrub（初期設定は OFF）</strong>　ON にすると、時間目盛りのドラッグや <kbd>F</kbd> / <kbd>G</kbd> のコマ送りで、現在位置の短い音を確認できます。</li>
+  <li><strong>OFF でも音がする場合</strong>　Scrub が制御するのは Layer Timeline の試聴音です。Cinema 4D の「Play Sound」とメトロノーム（Metro）も確認してください。通常再生の音も止めたい場合は音声レーンのスピーカーでミュートします。</li>
+  <li><strong>書き出し</strong>　音声は標準のサウンドトラックに保存されます。対応する出力形式ではレンダー設定の <strong>Include Sound</strong> を確認してください。</li>
+</ul>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="camera-stage.html">← Camera Stage (カメラ自動切替)</a></span>
+      <span><a href="layers-takes.html">検索・レイヤー・Take 連携 →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D は Maxon Computer GmbH の登録商標です。</footer>
+  </main>
+
+  <aside class="toc" aria-label="このページの内容"><div class="toc-title">このページの内容</div><ul><li><a href="#load">読み込み・差し替え・音量</a></li><li><a href="#bpm">BPM 自動測定・1拍目設定・メトロノーム</a></li><li><a href="#snap">ビート＆マーカースナップ</a></li><li><a href="#scrub">オーディオスクラブと通常再生</a></li></ul></aside>
+</div>
+
+<script src="../assets/search-ja.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

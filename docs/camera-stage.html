@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera Stage · Layer Timeline Help</title>
+<meta name="description" content="After Effects style automatic camera switching driven by camera layer spans and hierarchy.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="sideNav">Contents</button>
+  <a class="brand" href="index.html">
+    <img src="img/icon.png" alt="">
+    <span>Layer Timeline Help</span>
+  </a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="Search the help ( / )" aria-label="Search the help ( / )" data-base="" data-empty="No matching topics." autocomplete="off">
+    <div id="hits" role="listbox"></div>
+  </div>
+  <nav class="top-links" aria-label="Links">
+    <a href="film.html">Trailer</a>
+    <a href="https://github.com/Photon-S88/LayerTimeline-Release/releases/latest" target="_blank" rel="noopener">Download</a>
+    <a class="lang-link" href="ja/camera-stage.html">日本語</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav id="sideNav" class="side" aria-label="Documentation">
+    <div class="nav-group"><div class="nav-head">Start</div><ul class="nav-list"><li><a href="index.html">Home</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="interface.html">Interface and toolbar</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Animate</div><ul class="nav-list"><li><a href="fcurve.html">Keyframes and F-Curve</a></li><li><a href="cadence.html">Nested tracks and Cadence</a></li><li><a href="camera-stage.html" class="active">Camera Stage</a></li><li><a href="audio.html">Audio, BPM and snap</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Organize</div><ul class="nav-list"><li><a href="layers-takes.html">Search, Layers and Takes</a></li></ul></div>
+<div class="nav-group"><div class="nav-head">Reference</div><ul class="nav-list"><li><a href="reference.html">Preferences and shortcuts</a></li></ul></div>
+  </nav>
+
+  <main>
+    <h1>Camera Stage</h1>
+<p>Camera Stage turns Cinema 4D camera layers into an automatic cut switcher inspired by After Effects. It starts <strong>OFF by default</strong> so scenes that do not switch cameras stay untouched.</p>
+
+<h2 id="enable" class="first">Turning Camera Stage on</h2>
+<p>Click the <strong>Clapperboard</strong> icon on the toolbar to enable Camera Stage. Layer Timeline manages a single hidden Cinema 4D Stage Object behind the scenes and adds a slim <strong>Camera Cuts</strong> strip along the bottom of the timeline.</p>
+<p>Camera Stage works identically in both <strong>Automatic Mode</strong> and <strong>User Mode</strong>.</p>
+
+<h2 id="priority">AE top-most priority and Auto Hold</h2>
+<ul>
+  <li><strong>Top-most camera wins:</strong> Camera cuts are evaluated from each camera layer's IN/OUT span and stacking order. When two camera layers overlap in time, the higher camera layer takes priority.</li>
+  <li><strong>Auto Hold across gaps:</strong> If a camera layer ends before the next one begins, Camera Stage holds the last active camera instead of snapping back to Cinema 4D's default editor camera. Held spans appear with a softer tint on the Camera Cuts bar so you always know which camera is live.</li>
+  <li><strong>Auto-contrast labels:</strong> Cut labels automatically pick dark or light text depending on your camera layer color so names stay legible on any tint.</li>
+</ul>
+
+<h2 id="coexistence">Safe coexistence and right-click options</h2>
+<ul>
+  <li><strong>Existing Stage Object check:</strong> If your scene already contains a manual Stage Object that controls the Camera slot, Layer Timeline detects the conflict and offers to disable the conflicting Stage instead of deleting it. Manual Stage Objects that only control Sky or Environment are ignored safely.</li>
+  <li><strong>Hide bar while active:</strong> Right-click the Clapperboard icon to open quick controls or hide the bottom Camera Cuts bar while keeping automatic camera switching running.</li>
+</ul>
+    <nav class="pager" aria-label="Pagination">
+      <span><a href="cadence.html">← Nested tracks and Cadence</a></span>
+      <span><a href="audio.html">Audio, BPM and snap →</a></span>
+    </nav>
+    <footer>© 2027 Photon-S / Koji Iida. Cinema 4D is a trademark of Maxon Computer GmbH.</footer>
+  </main>
+
+  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#enable">Turning Camera Stage on</a></li><li><a href="#priority">AE top-most priority and Auto Hold</a></li><li><a href="#coexistence">Safe coexistence and right-click options</a></li></ul></aside>
+</div>
+
+<script src="assets/search-en.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
